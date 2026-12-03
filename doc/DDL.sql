@@ -13,13 +13,12 @@ CREATE TABLE Fornitore(
     Indirizzo VARCHAR(100) NOT NULL,
     Specializzazione VARCHAR(50),
     NumeroTelefono VARCHAR(15),
-    Email VARCHAR(50)
+    Email VARCHAR(40) UNIQUE
 )
 
 CREATE TABLE Cliente(
-    CodiceFiscale VARCHAR(16) PRIMARY KEY,
+    Email VARCHAR(40) PRIMARY KEY,
     Nome VARCHAR(50) NOT NULL,
     Cognome VARCHAR(50) NOT NULL,
-    NumeroTelefono VARCHAR(15),
-    Email VARCHAR(50)
+    NumeroTelefono VARCHAR(15)
 )
