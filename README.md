@@ -23,37 +23,28 @@ Il progetto definisce la struttura dei dati necessaria a gestire le attività di
 
 | Campo | Descrizione |
 |---|---|
-| Codice | Identificativo univoco dell'articolo |
-| Descrizione | Nome e descrizione del ricambio |
-| Categoria | Tipologia del ricambio |
+| ID | Identificativo univoco dell'articolo |
+| Nome | Nome del ricambio |
 | Prezzo | Prezzo di vendita |
-| Quantità in magazzino | Giacenza disponibile |
+| Tipologia | Categoria del ricambio |
+| Quantità | Giacenza disponibile |
 
 ### Fornitore
 
 | Campo | Descrizione |
 |---|---|
-| Codice | Identificativo univoco del fornitore |
-| Ragione sociale | Nome dell'azienda |
+| CodiceFiscale | Codice Fiscale o Partita IVA del fornitore |
+| RagioneSociale | Nome dell'azienda |
 | Indirizzo | Sede del fornitore |
-| Contatti | Telefono ed email |
+| Specializzazione | Categoria di ricambi forniti |
+| NumeroTelefono | Numero di telefono del fornitore |
+| Email | Email del rifornitore |
 
 ### Cliente
 
 | Campo | Descrizione |
 |---|---|
-| Codice | Identificativo univoco del cliente |
-| Nome / Ragione sociale | Intestazione del cliente |
-| Indirizzo | Residenza o sede |
-| Contatti | Telefono ed email |
-
-## Relazioni tra le entità
-
-- Un **fornitore** può fornire più **articoli**, e lo stesso articolo può essere fornito da più fornitori.
-- Un **cliente** può acquistare più **articoli**, e lo stesso articolo può essere acquistato da più clienti.
-- Gli acquisti sono identificati da cliente, articolo, data e quantità.
-
-## Struttura della repository
-
-- `README.md`: documentazione del progetto
-- File dei dati e del modello del progetto
+| Email | Email del cliente |
+| Nome  | Nome del cliente |
+| Cognome | Cognome del cliente |
+| NumeroTelefono | Numero di telefono del cliente |
