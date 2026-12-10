@@ -1,4 +1,4 @@
-INSERT INTO Articolo(Nome, Prezzo, Tipologia, Unità, Reparto)
+INSERT INTO Articolo(Nome, Prezzo, Tipologia, Unità, Reparto, Fornitore)
 VALUES('Display completo LCD/OLED', 89.90, 'Display', 50, 'Reparto1'),
       ('Batteria', 24.90, 'Alimentazione', 120, 'Reparto2'),
       ('Connettore di ricarica', 12.50, 'Alimentazione', 90, 'Reparto2'),
@@ -15,3 +15,9 @@ VALUES('mirko.alessandrini@gmail.com', 'Mirko', 'Alessandrini', '3534103829'),
       ('gio.rossi@gmail.com', 'Giovanni', 'Rossi', '8953743211'),
       ('francesco.bianchi@gmail.com', 'Francesco', 'Bianchi', '3718185932'),
       ('paolo.bel088@email.com', 'Paolo', 'Bellini', '6523456789');
+
+INSERT INTO Ordine(DataOrdine, DataConsegna, Consegnato, EmailCliente, IdArticolo)
+VALUES('2026-12-01 09:30:00', '2026-12-04 14:00:00', 'true', 'mirko.alessandrini@gmail.com', 1),
+      ('2026-12-02 11:15:00', '', 'false', 'gio.rossi@gmail.com', 2),
+      ('2026-12-03 15:45:00', '', 'false', 'francesco.bianchi@gmail.com', 3),
+      ('2026-12-04 18:20:00', '2026-12-08 12:15:00', 'true', 'paolo.bel088@email.com', 4);
