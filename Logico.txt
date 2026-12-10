@@ -1,0 +1,7 @@
+Articoli(_ID_, Nome, Prezzo, Tipologia, Unità, Reparto, FK_Fornitore)
+
+Fornitori(_CodiceFiscale_, RagioneSociale, Indirizzo, Specializzazione, NumeroTelefono, Email)
+
+Clienti(_Email_, Nome, Cognome, NumeroTelefono)
+
+Ordine(_ID_, DataOrdine, DataConsegna, Consgnato, FK_EmailCliente, FK_IdArticolo)
