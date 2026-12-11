@@ -33,7 +33,7 @@ CREATE TABLE Articolo(
     FOREIGN KEY (EmailCliente) REFERENCES Cliente(Email)
 );
 
-CREATE TABLE DettaglioOrdine(
+CREATE TABLE DettagliOrdine(
     IdOrdine INT UNSIGNED NOT NULL,
     IdArticolo INT UNSIGNED NOT NULL,
     Quantità INT UNSIGNED NOT NULL DEFAULT 1,
