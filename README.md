@@ -28,6 +28,7 @@ Il progetto definisce la struttura dei dati necessaria a gestire le attività di
 | Prezzo | Prezzo di vendita |
 | Tipologia | Categoria del ricambio |
 | Quantità | Giacenza disponibile |
+| Fornitore | Fornitore dell'articolo |
 
 ### Fornitore
 
@@ -48,3 +49,14 @@ Il progetto definisce la struttura dei dati necessaria a gestire le attività di
 | Nome  | Nome del cliente |
 | Cognome | Cognome del cliente |
 | NumeroTelefono | Numero di telefono del cliente |
+
+### Ordine
+
+| Campo | Descrizione |
+|---|---|
+| ID | Identificativo univoco dell'ordine |
+| DataOrdine | Data dell'ordine |
+| DataConsegna | Data della consegna |
+| Consegnato | Stato dell'ordine (Booleano) |
+| EmailCliente | Cliente che ha effettuato l'ordine |
+| IdArticolo | Identificativo dell'articolo ordinato |
