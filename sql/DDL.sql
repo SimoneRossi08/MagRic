@@ -27,11 +27,18 @@ CREATE TABLE Articolo(
 
 CREATE TABLE Ordine(
     ID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    DataOrdine TIMESTAMP NOT NULL,
-    DataConsegna TIMESTAMP,
-    Consegnato BOOLEAN,
+    DataOrdine TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    DataConsegna TIMESTAMP NULL,
+    Consegnato BOOLEAN NOT NULL DEFAULT FALSE,
     EmailCliente VARCHAR(40) NOT NULL,
-    IdArticolo  INT UNSIGNED,
-    FOREIGN KEY EmailCliente REFERENCES Cliente(Email),
-    FOREIGN KEY IdArticolo REFERENCES Articolo(ID),
+    FOREIGN KEY (EmailCliente) REFERENCES Cliente(Email)
+);
+
+CREATE TABLE DettaglioOrdine(
+    IdOrdine INT UNSIGNED NOT NULL,
+    IdArticolo INT UNSIGNED NOT NULL,
+    Quantita INT UNSIGNED NOT NULL DEFAULT 1,
+    PRIMARY KEY (IdOrdine, IdArticolo),
+    FOREIGN KEY (IdOrdine) REFERENCES Ordine(ID),
+    FOREIGN KEY (IdArticolo) REFERENCES Articolo(ID)
 );
