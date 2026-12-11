@@ -37,7 +37,7 @@ CREATE TABLE Ordine(
 CREATE TABLE DettaglioOrdine(
     IdOrdine INT UNSIGNED NOT NULL,
     IdArticolo INT UNSIGNED NOT NULL,
-    Quantita INT UNSIGNED NOT NULL DEFAULT 1,
+    Quantità INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordine(ID),
     FOREIGN KEY (IdArticolo) REFERENCES Articolo(ID)
