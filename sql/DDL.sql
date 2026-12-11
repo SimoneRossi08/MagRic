@@ -3,7 +3,7 @@ CREATE TABLE Cliente(
     Nome VARCHAR(50) NOT NULL,
     Cognome VARCHAR(50) NOT NULL,
     NumeroTelefono VARCHAR(15)
-)
+);
 
 CREATE TABLE Fornitore(
     CodiceFiscale VARCHAR(16) PRIMARY KEY,
@@ -12,7 +12,7 @@ CREATE TABLE Fornitore(
     Specializzazione VARCHAR(50),
     NumeroTelefono VARCHAR(15),
     Email VARCHAR(40) UNIQUE
-)
+);
 
 CREATE TABLE Articolo(
     ID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -23,7 +23,7 @@ CREATE TABLE Articolo(
     Reparto VARCHAR(50) NOT NULL,
     Fornitore VARCHAR(50) NOT NULL,
     FOREIGN KEY Fornitore REFERENCES Fornitore(RagioneSociale)
-)
+);
 
 CREATE TABLE Ordine(
     ID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -34,4 +34,4 @@ CREATE TABLE Ordine(
     IdArticolo  INT UNSIGNED,
     FOREIGN KEY EmailCliente REFERENCES Cliente(Email),
     FOREIGN KEY IdArticolo REFERENCES Articolo(ID),
-)
+);
