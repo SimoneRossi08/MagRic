@@ -60,3 +60,11 @@ Il progetto definisce la struttura dei dati necessaria a gestire le attività di
 | Consegnato | Stato dell'ordine (Booleano) |
 | EmailCliente | Cliente che ha effettuato l'ordine |
 | IdArticolo | Identificativo dell'articolo ordinato |
+
+### DettagliOrdine
+
+| Campo | Descrizione |
+|---|---|
+| IdOrdine | Identificativo univoco dell'ordine |
+| IdArticolo | Identificativo univoco dell'articolo |
+| Quantità | Quantità di articoli nell'ordine |
