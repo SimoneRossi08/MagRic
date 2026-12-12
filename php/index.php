@@ -9,43 +9,46 @@
         <title>Magazzino Ricambi</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     </head>
-    <body>
-        <div class="container mt-3 mb-3">
-            <h1><p class="text-center">Magazzino Ricambi</p></h1>
-            <?php NavBar(); ?>
-
+    <body class="bg-dark text-light">
+        <?php NavBar();?>
+        <div class="container-fluid px-5 mt-3 mb-3">
             <?php
                 $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
             ?>
-            <div class="row">
-                <div class="col-4">
-                    <div class="alert alert-success text-center" role="alert"><h3>Clienti</h3>
-                    <?php
-                        $sql = "SELECT COUNT(id) AS totale FROM clienti";
-                        $rs = $db->query($sql);
-                        $row = $rs->fetch_assoc();
-                        echo('<h1><p class="text-center text-primary fw-bold">'.$row['totale'].'</p></h1>');
-                    ?>
+            <div class="alert alert-light">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="d-flex justify-content-center align-items-baseline gap-2">
+                            <h3>Clienti:</h3>
+                        <?php
+                            $sql = "SELECT COUNT(id) AS totale FROM clienti";
+                            $rs = $db->query($sql);
+                            $row = $rs->fetch_assoc();
+                            echo('<p class="fs-3">'.$row['totale'].'</p>');
+                        ?>
+                        </div>
                     </div>
-                </div>
-                <div class="col-4">
-                    <div class="alert alert-success text-center" role="alert"><h3>Fornitori</h3>
-                    <?php
-                        $sql = "SELECT COUNT(id) AS totale FROM fornitori";
-                        $rs = $db->query($sql);
-                        $row = $rs->fetch_assoc();
-                        echo('<h1><p class="text-center text-primary fw-bold">'.$row['totale'].'</p></h1>');
-                    ?>
+                    <div class="col-4">
+                        <div class="d-flex justify-content-center align-items-baseline gap-2">
+                            <h3>Fornitori:</h3>
+                        <?php
+                            $sql = "SELECT COUNT(id) AS totale FROM fornitori";
+                            $rs = $db->query($sql);
+                            $row = $rs->fetch_assoc();
+                            echo('<p class="fs-3">'.$row['totale'].'</p>');
+                        ?>
+                        </div>
                     </div>
-                </div>
-                <div class="col-4">
-                    <div class="alert alert-success text-center" role="alert"><h3>Ordini</h3>
-                    <?php
-                        $sql = "SELECT COUNT(id) AS totale FROM ordini";
-                        $rs = $db->query($sql);
-                        $row = $rs->fetch_assoc();
-                        echo('<h1><p class="text-center text-primary fw-bold">'.$row['totale'].'</p></h1>');
-                    ?>
+                    <div class="col-4">
+                        <div class="d-flex justify-content-center align-items-baseline gap-2">
+                            <h3>Ordini:</h3>
+                        <?php
+                            $sql = "SELECT COUNT(id) AS totale FROM ordini";
+                            $rs = $db->query($sql);
+                            $row = $rs->fetch_assoc();
+                            echo('<p class="fs-3">'.$row['totale'].'</p>');
+                        ?>
+                        </div>
                     </div>
                 </div>
             </div>

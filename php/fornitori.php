@@ -9,15 +9,13 @@
         <title>Magazzino Ricambi</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     </head>
-    <body>
-        <div class="container mt-3 mb-3">
-            <h1><p class="text-center">Magazzino Ricambi</p></h1>
-            <?php NavBar();?>
-            <div class="container text-end mb-2">
-                <a class="btn btn-outline-primary" href="fornitori.php?scelta=listaFornitori" role="button">Lista Fornitori</a>
+    <body class="bg-dark text-light">
+        <?php NavBar();?>
+        <div class="container-fluid px-5 mt-3 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <h3 class="mb-0 me-3">Lista Fornitori</h3>
                 <a class="btn btn-outline-primary" href="fornitori.php?scelta=aggiungiFornitore" role="button">Aggiungi Fornitore</a>
             </div>
-            <div class="alert alert-primary"><h1>Lista Fornitori</h1></div>
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
                 switch($sc){
