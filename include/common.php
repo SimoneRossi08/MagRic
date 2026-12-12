@@ -2,7 +2,7 @@
 $DB_HOST="localhost";
 $DB_USER="root";
 $DB_PASSWORD="root";
-// $DB_NAME="";
+$DB_NAME="MagRic";
 
 function NavBar(){
     echo('<nav class="navbar navbar-expand-lg mb-2" data-bs-theme="dark" style="background-color: #111418;">
