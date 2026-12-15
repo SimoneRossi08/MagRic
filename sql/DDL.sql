@@ -1,13 +1,11 @@
-CREATE DATABASE MagRic;
-
-CREATE TABLE Cliente(
+CREATE TABLE Clienti(
     Email VARCHAR(40) PRIMARY KEY,
     Nome VARCHAR(50) NOT NULL,
     Cognome VARCHAR(50) NOT NULL,
     NumeroTelefono VARCHAR(15)
 );
 
-CREATE TABLE Fornitore(
+CREATE TABLE Fornitori(
     CodiceFiscale VARCHAR(16) PRIMARY KEY,
     RagioneSociale VARCHAR(50) NOT NULL,
     Indirizzo VARCHAR(100) NOT NULL,
@@ -16,29 +14,29 @@ CREATE TABLE Fornitore(
     Email VARCHAR(40) UNIQUE
 );
 
-CREATE TABLE Articolo(
+CREATE TABLE Articoli(
     ID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     Nome VARCHAR(50) NOT NULL,
     Prezzo DECIMAL(10,2) NOT NULL,
     Tipologia VARCHAR(50) NOT NULL,
     Unità INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
-    Fornitore VARCHAR(50) NOT NULL,
-    FOREIGN KEY Fornitore REFERENCES Fornitore(RagioneSociale)
+    Fornitore VARCHAR(50),
+    FOREIGN KEY (Fornitore) REFERENCES Fornitore(RagioneSociale)
 );
 
-CREATE TABLE Ordine(
+CREATE TABLE Ordini(
     ID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     DataOrdine TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     DataConsegna TIMESTAMP NULL,
     Consegnato BOOLEAN NOT NULL DEFAULT FALSE,
-    EmailCliente VARCHAR(40) NOT NULL,
+    EmailCliente VARCHAR(40),
     FOREIGN KEY (EmailCliente) REFERENCES Cliente(Email)
 );
 
-CREATE TABLE DettagliOrdine(
-    IdOrdine INT UNSIGNED NOT NULL,
-    IdArticolo INT UNSIGNED NOT NULL,
+CREATE TABLE DettagliOrdini(
+    IdOrdine INT UNSIGNED AUTO_INCREMENT,
+    IdArticolo INT UNSIGNED AUTO_INCREMENT,
     Quantità INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordine(ID),
