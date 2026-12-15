@@ -7,7 +7,7 @@ CREATE TABLE Clienti(
 
 CREATE TABLE Fornitori(
     CodiceFiscale VARCHAR(16) PRIMARY KEY,
-    RagioneSociale VARCHAR(50) NOT NULL,
+    RagioneSociale VARCHAR(50) UNIQUE NOT NULL,
     Indirizzo VARCHAR(100) NOT NULL,
     Specializzazione VARCHAR(50),
     NumeroTelefono VARCHAR(15),
@@ -21,7 +21,7 @@ CREATE TABLE Articoli(
     Tipologia VARCHAR(50) NOT NULL,
     Unità INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
-    Fornitore VARCHAR(50),
+    Fornitore VARCHAR(50) UNIQUE NOT NULL,
     FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale)
 );
 
@@ -35,8 +35,8 @@ CREATE TABLE Ordini(
 );
 
 CREATE TABLE DettagliOrdini(
-    IdOrdine INT UNSIGNED AUTO_INCREMENT,
-    IdArticolo INT UNSIGNED AUTO_INCREMENT,
+    IdOrdine INT UNSIGNED,
+    IdArticolo INT UNSIGNED,
     Quantità INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordini(ID),
