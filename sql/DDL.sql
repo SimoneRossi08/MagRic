@@ -22,7 +22,7 @@ CREATE TABLE Articoli(
     Unità INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
     Fornitore VARCHAR(50),
-    FOREIGN KEY (Fornitore) REFERENCES Fornitore(RagioneSociale)
+    FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale)
 );
 
 CREATE TABLE Ordini(
@@ -31,7 +31,7 @@ CREATE TABLE Ordini(
     DataConsegna TIMESTAMP NULL,
     Consegnato BOOLEAN NOT NULL DEFAULT FALSE,
     EmailCliente VARCHAR(40),
-    FOREIGN KEY (EmailCliente) REFERENCES Cliente(Email)
+    FOREIGN KEY (EmailCliente) REFERENCES Clienti(Email)
 );
 
 CREATE TABLE DettagliOrdini(
@@ -39,6 +39,6 @@ CREATE TABLE DettagliOrdini(
     IdArticolo INT UNSIGNED AUTO_INCREMENT,
     Quantità INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
-    FOREIGN KEY (IdOrdine) REFERENCES Ordine(ID),
-    FOREIGN KEY (IdArticolo) REFERENCES Articolo(ID)
+    FOREIGN KEY (IdOrdine) REFERENCES Ordini(ID),
+    FOREIGN KEY (IdArticolo) REFERENCES Articoli(ID)
 );
