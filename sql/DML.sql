@@ -1,8 +1,8 @@
 INSERT INTO Articoli(Nome, Prezzo, Tipologia, Unità, Reparto, Fornitore)
-VALUES('Display completo LCD/OLED', 89.90, 'Display', 50, 'Reparto1'),
-      ('Batteria', 24.90, 'Alimentazione', 120, 'Reparto2'),
-      ('Connettore di ricarica', 12.50, 'Alimentazione', 90, 'Reparto2'),
-      ('Back cover', 19.90, 'Scocca', 70, 'Reparto3');
+VALUES('Display completo LCD/OLED', 89.90, 'Display', 50, 'Reparto1', 'MobileParts Italia Srl'),
+      ('Batteria', 24.90, 'Alimentazione', 120, 'Reparto2', 'PowerCell Ricambi SpA'),
+      ('Connettore di ricarica', 12.50, 'Alimentazione', 90, 'Reparto2', 'ConnectTech Srl'),
+      ('Back cover', 19.90, 'Scocca', 70, 'Reparto3', 'CoverShop');
 
 INSERT INTO Fornitori(CodiceFiscale, RagioneSociale, Indirizzo, Specializzazione, NumeroTelefono, Email)
 VALUES('01234567890', 'MobileParts Italia Srl', 'Via Roma 12, 20100 Milano', 'Display', '0212345678', 'ordini@mobileparts-italia.it'),
