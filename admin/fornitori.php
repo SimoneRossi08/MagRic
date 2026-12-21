@@ -40,11 +40,11 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['codice_fiscale'].'</th>
-                                        <td>'.$record['ragione_sociale'].'</td>
-                                        <td>'.$record['cognome'].'</td>
-                                        <td>'.$record['email'].'</td>
-                                        <td>'.$record['numero_telefono'].'</td>
+                                        <th scope="row">'.$record['CodiceFiscale'].'</th>
+                                        <td>'.$record['RagioneSociale'].'</td>
+                                        <td>'.$record['Indirizzo'].'</td>
+                                        <td>'.$record['Email'].'</td>
+                                        <td>'.$record['NumeroTelefono'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>

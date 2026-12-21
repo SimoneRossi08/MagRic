@@ -31,7 +31,6 @@
                                 <thead>
                                     <tr>
                                     <th scope="col">ID</th>
-                                    <th scope="col">Articolo</th>
                                     <th scope="col">Data Ordine</th>
                                     <th scope="col">Data Consegna</th>
                                     <th scope="col">Consegnato</th>
@@ -41,12 +40,11 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['IdArticolo'].'</td>
-                                        <td>'.$record['data_ordine'].'</td>
-                                        <td>'.$record['data_consegna'].'</td>
-                                        <td>'.$record['consegnato'].'</td>
-                                        <td>'.$record['email_cliente'].'</td>
+                                        <th scope="row">'.$record['ID'].'</th>
+                                        <td>'.$record['DataOrdine'].'</td>
+                                        <td>'.$record['DataConsegna'].'</td>
+                                        <td>'.$record['Consegnato'].'</td>
+                                        <td>'.$record['EmailCliente'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>

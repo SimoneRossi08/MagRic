@@ -29,7 +29,6 @@
                                 <caption>Clienti presenti: '.$rs->num_rows.'</caption>
                                 <thead>
                                     <tr>
-                                    <th scope="col">ID</th>
                                     <th scope="col">Nome</th>
                                     <th scope="col">Cognome</th>
                                     <th scope="col">Email</th>
@@ -39,11 +38,10 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['nome'].'</td>
-                                        <td>'.$record['cognome'].'</td>
-                                        <td>'.$record['email'].'</td>
-                                        <td>'.$record['numero_telefono'].'</td>
+                                        <td>'.$record['Nome'].'</td>
+                                        <td>'.$record['Cognome'].'</td>
+                                        <td>'.$record['Email'].'</td>
+                                        <td>'.$record['NumeroTelefono'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>
