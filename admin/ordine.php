@@ -37,10 +37,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>');
-                                    <th scope="col">Numero Telefono</th>
-                                    </tr>
-                                </thead>
-                                <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
                                         <th scope="row">'.$record['id'].'</th>
