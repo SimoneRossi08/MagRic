@@ -14,7 +14,6 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Clienti</h3>
-                <a class="btn btn-outline-primary" href="clienti.php?scelta=aggiungiCliente" role="button">Aggiungi Cliente</a>
             </div>
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
