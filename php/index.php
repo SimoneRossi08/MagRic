@@ -21,7 +21,7 @@
                         <div class="d-flex justify-content-center align-items-baseline gap-2">
                             <h3>Clienti:</h3>
                         <?php
-                            $sql = "SELECT COUNT(id) AS totale FROM clienti";
+                            $sql = "SELECT COUNT(*) AS totale FROM clienti";
                             $rs = $db->query($sql);
                             $row = $rs->fetch_assoc();
                             echo('<p class="fs-3">'.$row['totale'].'</p>');
@@ -32,7 +32,7 @@
                         <div class="d-flex justify-content-center align-items-baseline gap-2">
                             <h3>Fornitori:</h3>
                         <?php
-                            $sql = "SELECT COUNT(id) AS totale FROM fornitori";
+                            $sql = "SELECT COUNT(*) AS totale FROM fornitori";
                             $rs = $db->query($sql);
                             $row = $rs->fetch_assoc();
                             echo('<p class="fs-3">'.$row['totale'].'</p>');
@@ -43,7 +43,7 @@
                         <div class="d-flex justify-content-center align-items-baseline gap-2">
                             <h3>Ordini:</h3>
                         <?php
-                            $sql = "SELECT COUNT(id) AS totale FROM ordini";
+                            $sql = "SELECT COUNT(*) AS totale FROM ordini";
                             $rs = $db->query($sql);
                             $row = $rs->fetch_assoc();
                             echo('<p class="fs-3">'.$row['totale'].'</p>');

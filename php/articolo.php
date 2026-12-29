@@ -17,30 +17,52 @@
                 <a class="btn btn-outline-primary" href="articoli.php?scelta=listaArticoli" role="button">Torna indietro</a>
             </div>
             <?php
-                if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
+                if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
+                switch($sc){
+                    case "cancellaArticolo":{
+                        $idArticolo = $_REQUEST['idArticolo'];
+                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                $sql = "SELECT * FROM articoli WHERE id = $id";
-                $rs = $db->query($sql);
+                        $sql = "DELETE FROM articoli WHERE id=?";
+                        $stmt = $db->prepare($sql);
+                        $stmt->bind_param("i", $idArticolo);
 
-                if($rs->num_rows > 0){
-                    $record = $rs->fetch_assoc();
-                    echo('<table class="table table-striped">
-                        <tbody>
-                            <tr><th scope="row">ID</th><td>'.$record['id'].'</td></tr>
-                            <tr><th scope="row">Nome</th><td>'.$record['nome'].'</td></tr>
-                            <tr><th scope="row">Prezzo</th><td>'.$record['prezzo'].'</td></tr>
-                            <tr><th scope="row">Tipologie</th><td>'.$record['tipologie'].'</td></tr>
-                            <tr><th scope="row">Unità</th><td>'.$record['unità'].'</td></tr>
-                            <tr><th scope="row">Reparto</th><td>'.$record['reparto'].'</td></tr>
-                            <tr><th scope="row">Fornitore</th><td>'.$record['fornitore'].'</td></tr>
-                        </tbody>
-                    </table>');
+                        if($stmt->execute())
+                            echo('<div class="alert alert-success text-center"><h3>Articolo cancellato</h3><h5>Verifica in Lista Articoli</h5></div>');
+                        else
+                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione articolo</h3></div>');
+                        $db->close();
+                        break;
+                    }
+                    default:{
+                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
+
+                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                        $sql = "SELECT * FROM articoli WHERE id = $id";
+                        $rs = $db->query($sql);
+
+                        if($rs->num_rows > 0){
+                            $record = $rs->fetch_assoc();
+                            echo('<table class="table table-striped">
+                                <tbody>
+                                    <tr><th scope="row">ID</th><td>'.$record['id'].'</td></tr>
+                                    <tr><th scope="row">Nome</th><td>'.$record['nome'].'</td></tr>
+                                    <tr><th scope="row">Prezzo</th><td>'.$record['prezzo'].'</td></tr>
+                                    <tr><th scope="row">Tipologie</th><td>'.$record['tipologie'].'</td></tr>
+                                    <tr><th scope="row">Unità</th><td>'.$record['unità'].'</td></tr>
+                                    <tr><th scope="row">Reparto</th><td>'.$record['reparto'].'</td></tr>
+                                    <tr><th scope="row">Fornitore</th><td>'.$record['fornitore'].'</td></tr>
+                                </tbody>
+                            </table>
+                            <a class="btn btn-outline-danger" href="articolo.php?scelta=cancellaArticolo&idArticolo='.$record['id'].'" role="button">Elimina Articolo</a>');
+                        }
+                        else{
+                            echo('<div class="alert alert-warning" role="alert"><h4>Articolo non trovato!</h4></div>');
+                        }
+                        $db->close();
+                        break;
+                    }
                 }
-                else{
-                    echo('<div class="alert alert-warning" role="alert"><h4>Articolo non trovato!</h4></div>');
-                }
-                $db->close();
             ?>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>

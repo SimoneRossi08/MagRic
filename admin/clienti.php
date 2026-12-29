@@ -116,25 +116,6 @@
                         $db->close();
                         break;
                     }
-                    case "cancellaCliente":{
-                        $idCliente = $_REQUEST['idCliente'];
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-
-                        $sql = "DELETE FROM clienti WHERE id=?";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("i", $idCliente);
-
-                        if($stmt->execute())
-                            echo('<div class="alert alert-success text-center"><h3>Cliente cancellato</h3><h5>Verifica in Lista Clienti</h5></div>');
-                        else
-                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione cliente</h3></div>');
-                        $db->close();
-                        break;
-                    }
-                    default:{
-                        echo('<div class="alert alert-warning" role="alert"><h4>Attenzione scelta non definita!</h4></div>');
-                        break;
-                    }
                 };
             ?>
         </div>
