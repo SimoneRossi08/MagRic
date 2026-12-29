@@ -19,21 +19,6 @@
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
                 switch($sc){
-                    case "cancellaFornitore":{
-                        $idFornitore = $_REQUEST['idFornitore'];
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-
-                        $sql = "DELETE FROM fornitori WHERE id=?";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("i", $idFornitore);
-
-                        if($stmt->execute())
-                            echo('<div class="alert alert-success text-center"><h3>Fornitore cancellato</h3><h5>Verifica in Lista Fornitori</h5></div>');
-                        else
-                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione fornitore</h3></div>');
-                        $db->close();
-                        break;
-                    }
                     default:{
                         if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
@@ -51,8 +36,7 @@
                                     <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
                                     <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
                                 </tbody>
-                            </table>
-                            <a class="btn btn-outline-danger" href="fornitore.php?scelta=cancellaFornitore&idFornitore='.$record['id'].'" role="button">Elimina Fornitore</a>');
+                            </table>');
                         }
                         else{
                             echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
