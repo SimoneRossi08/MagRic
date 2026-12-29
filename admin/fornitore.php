@@ -17,49 +17,28 @@
                 <a class="btn btn-outline-primary" href="fornitori.php?scelta=listaFornitori" role="button">Torna indietro</a>
             </div>
             <?php
-                if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
-                switch($sc){
-                    case "dettaglioFornitore":{
-                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM fornitori WHERE id = $id";
-                        $rs = $db->query($sql);
+                if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
-                        if($rs->num_rows > 0){
-                            echo('<table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                    <th scope="col">Codice Fiscale/Partita IVA</th>
-                                    <th scope="col">Ragione Sociale</th>
-                                    <th scope="col">Indirizzo</th>
-                                    <th scope="col">Email</th>
-                                    <th scope="col">Numero Telefono</th>
-                                    </tr>
-                                </thead>
-                                <tbody>');
-                                while($record = $rs->fetch_assoc()){
-                                    echo('<tr>
-                                        <th scope="row">'.$record['CodiceFiscale'].'</th>
-                                        <td>'.$record['RagioneSociale'].'</td>
-                                        <td>'.$record['Indirizzo'].'</td>
-                                        <td>'.$record['Email'].'</td>
-                                        <td>'.$record['NumeroTelefono'].'</td>
-                                    </tr>');
-                                }
-                                echo('</tbody>
-                            </table>');
-                        }
-                        else{
-                            echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
-                        }
-                        $db->close();
-                        break;
-                    }
-                    default:{
-                        echo('<div class="alert alert-warning" role="alert"><h4>Attenzione scelta non definita!</h4></div>');
-                        break;
-                    }
+                $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                $sql = "SELECT * FROM fornitori WHERE id = $id";
+                $rs = $db->query($sql);
+
+                if($rs->num_rows > 0){
+                    $record = $rs->fetch_assoc();
+                    echo('<table class="table table-striped">
+                        <tbody>
+                            <tr><th scope="row">Codice Fiscale/Partita IVA</th><td>'.$record['CodiceFiscale'].'</td></tr>
+                            <tr><th scope="row">Ragione Sociale</th><td>'.$record['RagioneSociale'].'</td></tr>
+                            <tr><th scope="row">Indirizzo</th><td>'.$record['Indirizzo'].'</td></tr>
+                            <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
+                            <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
+                        </tbody>
+                    </table>');
                 }
+                else{
+                    echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
+                }
+                $db->close();
             ?>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>

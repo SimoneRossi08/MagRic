@@ -14,17 +14,14 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Dettaglio Articolo</h3>
-                <a class="btn btn-outline-primary" href="articoli.php?scelta=listaArticoli" role="button">Lista Articoli</a>
+                <a class="btn btn-outline-primary" href="articoli.php?scelta=listaArticoli" role="button">Torna indietro</a>
             </div>
             <?php
-                if(isset($_REQUEST['id'])) $id = $_REQUEST['id']; else $id = null;
+                if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
                 $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                $sql = "SELECT * FROM articoli WHERE id = ?";
-                $stmt = $db->prepare($sql);
-                $stmt->bind_param("s", $id);
-                $stmt->execute();
-                $rs = $stmt->get_result();
+                $sql = "SELECT * FROM articoli WHERE id = $id";
+                $rs = $db->query($sql);
 
                 if($rs->num_rows > 0){
                     $record = $rs->fetch_assoc();

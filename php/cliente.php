@@ -8,6 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Magazzino Ricambi</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    </head>
     <body class="bg-dark text-light">
         <?php NavBar();?>
         <div class="container-fluid px-5 mt-3 mb-3">
@@ -16,49 +17,28 @@
                 <a class="btn btn-outline-primary" href="clienti.php?scelta=listaClienti" role="button">Torna indietro</a>
             </div>
             <?php
-                if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
-                switch($sc){
-                    case "dettaglioCliente":{
-                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM clienti WHERE id = $id";
-                        $rs = $db->query($sql);
+                if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
-                        if($rs->num_rows > 0){
-                            echo('<table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                    <th scope="col">ID</th>
-                                    <th scope="col">Nome</th>
-                                    <th scope="col">Cognome</th>
-                                    <th scope="col">Email</th>
-                                    <th scope="col">Numero Telefono</th>
-                                    </tr>
-                                </thead>
-                                <tbody>');
-                                while($record = $rs->fetch_assoc()){
-                                    echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['nome'].'</td>
-                                        <td>'.$record['cognome'].'</td>
-                                        <td>'.$record['email'].'</td>
-                                        <td>'.$record['numero_telefono'].'</td>
-                                    </tr>');
-                                }
-                                echo('</tbody>
-                            </table>');
-                        }
-                        else{
-                            echo('<div class="alert alert-warning" role="alert"><h4>Cliente non trovato!</h4></div>');
-                        }
-                        $db->close();
-                        break;
-                    }
-                    default:{
-                        echo('<div class="alert alert-warning" role="alert"><h4>Attenzione scelta non definita!</h4></div>');
-                        break;
-                    }
+                $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                $sql = "SELECT * FROM clienti WHERE id = $id";
+                $rs = $db->query($sql);
+
+                if($rs->num_rows > 0){
+                    $record = $rs->fetch_assoc();
+                    echo('<table class="table table-striped">
+                        <tbody>
+                            <tr><th scope="row">ID</th><td>'.$record['id'].'</td></tr>
+                            <tr><th scope="row">Nome</th><td>'.$record['Nome'].'</td></tr>
+                            <tr><th scope="row">Cognome</th><td>'.$record['Cognome'].'</td></tr>
+                            <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
+                            <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
+                        </tbody>
+                    </table>');
                 }
+                else{
+                    echo('<div class="alert alert-warning" role="alert"><h4>Cliente non trovato!</h4></div>');
+                }
+                $db->close();
             ?>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
