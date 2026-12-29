@@ -13,137 +13,36 @@
         <?php NavBar();?>
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <h3 class="mb-0 me-3">Lista Articoli</h3>
-                <a class="btn btn-outline-primary" href="articoli.php?scelta=listaArticoli" role="button">Lista Articoli</a>
-                <a class="btn btn-outline-primary" href="articoli.php?scelta=aggiungiArticolo" role="button">Aggiungi Articolo</a>
+                <h3 class="mb-0 me-3">Dettaglio Articolo</h3>
             </div>
             <?php
-                if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
-                switch($sc){
-                    case "listaArticoli":{
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM articoli";
-                        $rs = $db->query($sql);
+                if(isset($_REQUEST['id'])) $id = $_REQUEST['id']; else $id = null;
 
-                        if($rs->num_rows > 0){
-                            echo('<table class="table table-striped">
-                                <caption>Articoli presenti: '.$rs->num_rows.'</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">ID</th>
-                                        <th scope="col">Nome</th>
-                                        <th scope="col">Prezzo</th>
-                                        <th scope="col">Tipologie</th>
-                                        <th scope="col">Unità</th>
-                                        <th scope="col">Reparto</th>
-                                        <th scope="col">Fornitore</th>
-                                    </tr>
-                                </thead>
-                                <tbody>');
-                                while($record = $rs->fetch_assoc()){
-                                    echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['nome'].'</td>
-                                        <td>'.$record['prezzo'].'</td>
-                                        <td>'.$record['tipologie'].'</td>
-                                        <td>'.$record['unità'].'</td>
-                                        <td>'.$record['reparto'].'</td>
-                                        <td>'.$record['fornitore'].'</td>
-                                    </tr>');
-                                }
-                                echo('</tbody>
-                            </table>');
-                        }
-                        else{
-                            echo('<div class="alert alert-warning" role="alert"><h4>Nessun articolo presente!</h4></div>');
-                        }
-                        $db->close();
-                        break;
-                    }
-                    case "aggiungiArticolo":{
-                        ?>
-                        <form>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputNome" class="form-label">Nome</label>
-                                        <input type="text" class="form-control" id="inputNome" name="inputNome" placeholder="es. Filtro olio" required>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputPrezzo" class="form-label">Prezzo</label>
-                                        <input type="text" class="form-control" id="inputPrezzo" name="inputPrezzo" placeholder="es. 10.50" required>
-                                    </div>
-                                </div>
-                            </div>
+                $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                $sql = "SELECT * FROM articoli WHERE id = ?";
+                $stmt = $db->prepare($sql);
+                $stmt->bind_param("s", $id);
+                $stmt->execute();
+                $rs = $stmt->get_result();
 
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputTipologie" class="form-label">Tipologie</label>
-                                        <input type="text" class="form-control" id="inputTipologie" name="inputTipologie" placeholder="es. Filtri">
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputUnita" class="form-label">Unità</label>
-                                        <input type="text" class="form-control" id="inputUnita" name="inputUnita" placeholder="es. 20">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputReparto" class="form-label">Reparto</label>
-                                        <input type="text" class="form-control" id="inputReparto" name="inputReparto" placeholder="es. Motore">
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="mb-3">
-                                        <label for="inputFornitore" class="form-label">Fornitore</label>
-                                        <input type="text" class="form-control" id="inputFornitore" name="inputFornitore" placeholder="es. Rossi Ricambi">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col text-center">
-                                    <input type="hidden" name="scelta" value="aggiuntaArticolo">
-                                    <button type="submit" class="btn btn-primary">Aggiungi il nuovo Articolo</button>
-                                </div>
-                            </div>
-                        </form>
-                        <?php
-                        break;
-                    }
-                    case "aggiuntaArticolo":{
-                        $nome = $_REQUEST['inputNome'];
-                        $prezzo = $_REQUEST['inputPrezzo'];
-                        $tipologie = $_REQUEST['inputTipologie'];
-                        $unita = $_REQUEST['inputUnita'];
-                        $reparto = $_REQUEST['inputReparto'];
-                        $fornitore = $_REQUEST['inputFornitore'];
-
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-
-                        $sql = "INSERT INTO articoli(nome, prezzo, tipologie, `unità`, reparto, fornitore) VALUES(?,?,?,?,?,?)";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("ssssss", $nome, $prezzo, $tipologie, $unita, $reparto, $fornitore);
-
-                        if($stmt->execute())
-                            echo('<div class="alert alert-success text-center"><h3>Nuovo articolo inserito correttamente</h3><h5>Verifica in Lista Articoli</h5></div>');
-                        else
-                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in aggiunta nuovo articolo</h3></div>');
-                        $db->close();
-                        break;
-                    }
-                    default:{
-                        echo('<div class="alert alert-warning" role="alert"><h4>Attenzione scelta non definita!</h4></div>');
-                        break;
-                    }
+                if($rs->num_rows > 0){
+                    $record = $rs->fetch_assoc();
+                    echo('<table class="table table-striped">
+                        <tbody>
+                            <tr><th scope="row">ID</th><td>'.$record['id'].'</td></tr>
+                            <tr><th scope="row">Nome</th><td>'.$record['nome'].'</td></tr>
+                            <tr><th scope="row">Prezzo</th><td>'.$record['prezzo'].'</td></tr>
+                            <tr><th scope="row">Tipologie</th><td>'.$record['tipologie'].'</td></tr>
+                            <tr><th scope="row">Unità</th><td>'.$record['unità'].'</td></tr>
+                            <tr><th scope="row">Reparto</th><td>'.$record['reparto'].'</td></tr>
+                            <tr><th scope="row">Fornitore</th><td>'.$record['fornitore'].'</td></tr>
+                        </tbody>
+                    </table>');
                 }
+                else{
+                    echo('<div class="alert alert-warning" role="alert"><h4>Articolo non trovato!</h4></div>');
+                }
+                $db->close();
             ?>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>

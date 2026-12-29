@@ -8,6 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Magazzino Ricambi</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    </head>
     <body class="bg-dark text-light">
         <?php NavBar();?>
         <div class="container-fluid px-5 mt-3 mb-3">
@@ -39,12 +40,12 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
+                                        <th scope="row">'.$record['ID'].'</th>
                                         <td>'.$record['IdArticolo'].'</td>
-                                        <td>'.$record['data_ordine'].'</td>
-                                        <td>'.$record['data_consegna'].'</td>
-                                        <td>'.$record['consegnato'].'</td>
-                                        <td>'.$record['email_cliente'].'</td>
+                                        <td>'.$record['DataOrdine'].'</td>
+                                        <td>'.$record['DataConsegna'].'</td>
+                                        <td>'.$record['Consegnato'].'</td>
+                                        <td>'.$record['EmailCliente'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>

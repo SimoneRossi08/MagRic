@@ -14,7 +14,6 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Articoli</h3>
-                <a class="btn btn-outline-primary" href="articoli.php?scelta=listaArticoli" role="button">Lista Articoli</a>
                 <a class="btn btn-outline-primary" href="articoli.php?scelta=aggiungiArticolo" role="button">Aggiungi Articolo</a>
             </div>
             <?php
@@ -43,7 +42,7 @@
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
                                         <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['nome'].'</td>
+                                        <td><a href="articolo.php?id='.$record['id'].'">'.$record['nome'].'</a></td>
                                         <td>'.$record['prezzo'].'</td>
                                         <td>'.$record['tipologie'].'</td>
                                         <td>'.$record['unità'].'</td>

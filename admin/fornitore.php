@@ -8,6 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Magazzino Ricambi</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    </head>
     <body class="bg-dark text-light">
         <?php NavBar();?>
         <div class="container-fluid px-5 mt-3 mb-3">
@@ -30,7 +31,7 @@
                                     <tr>
                                     <th scope="col">Codice Fiscale/Partita IVA</th>
                                     <th scope="col">Ragione Sociale</th>
-                                    <th scope="col">Cognome</th>
+                                    <th scope="col">Indirizzo</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Numero Telefono</th>
                                     </tr>
@@ -38,18 +39,18 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td>'.$record['nome'].'</td>
-                                        <td>'.$record['cognome'].'</td>
-                                        <td>'.$record['email'].'</td>
-                                        <td>'.$record['numero_telefono'].'</td>
+                                        <th scope="row">'.$record['CodiceFiscale'].'</th>
+                                        <td>'.$record['RagioneSociale'].'</td>
+                                        <td>'.$record['Indirizzo'].'</td>
+                                        <td>'.$record['Email'].'</td>
+                                        <td>'.$record['NumeroTelefono'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>
                             </table>');
                         }
                         else{
-                            echo('<div class="alert alert-warning" role="alert"><h4>Ordine non trovato!</h4></div>');
+                            echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
                         }
                         $db->close();
                         break;

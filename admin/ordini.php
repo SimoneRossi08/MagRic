@@ -14,7 +14,6 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Ordini</h3>
-                <a class="btn btn-outline-primary" href="ordini.php?scelta=listaOrdini" role="button">Lista Ordini</a>
                 <a class="btn btn-outline-primary" href="ordini.php?scelta=aggiungiOrdine" role="button">Aggiungi Ordine</a>
             </div>
             <?php
@@ -40,7 +39,7 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['ID'].'</th>
+                                        <th scope="row"><a href="ordine.php?scelta=dettaglioOrdine&id='.$record['ID'].'">'.$record['ID'].'</a></th>
                                         <td>'.$record['DataOrdine'].'</td>
                                         <td>'.$record['DataConsegna'].'</td>
                                         <td>'.$record['Consegnato'].'</td>

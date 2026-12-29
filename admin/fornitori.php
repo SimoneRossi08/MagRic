@@ -14,7 +14,6 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Fornitori</h3>
-                <a class="btn btn-outline-primary" href="fornitori.php?scelta=listaFornitori" role="button">Lista Fornitori</a>
                 <a class="btn btn-outline-primary" href="fornitori.php?scelta=aggiungiFornitore" role="button">Aggiungi Fornitore</a>
             </div>
             <?php
@@ -41,7 +40,7 @@
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
                                         <th scope="row">'.$record['CodiceFiscale'].'</th>
-                                        <td>'.$record['RagioneSociale'].'</td>
+                                        <td><a href="fornitore.php?scelta=dettaglioFornitore&id='.$record['id'].'">'.$record['RagioneSociale'].'</a></td>
                                         <td>'.$record['Indirizzo'].'</td>
                                         <td>'.$record['Email'].'</td>
                                         <td>'.$record['NumeroTelefono'].'</td>
