@@ -61,16 +61,6 @@
                     }
                     case "aggiungiArticolo":{
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $opzioniTipologia = "";
-                        $rs = $db->query("SELECT DISTINCT Tipologia FROM articoli");
-                        while($record = $rs->fetch_assoc()){
-                            $opzioniTipologia .= '<option value="'.$record['Tipologia'].'">'.$record['Tipologia'].'</option>';
-                        }
-                        $opzioniReparto = "";
-                        $rs = $db->query("SELECT DISTINCT Reparto FROM articoli");
-                        while($record = $rs->fetch_assoc()){
-                            $opzioniReparto .= '<option value="'.$record['Reparto'].'">'.$record['Reparto'].'</option>';
-                        }
                         $opzioniFornitore = "";
                         $rs = $db->query("SELECT RagioneSociale FROM fornitori");
                         while($record = $rs->fetch_assoc()){
@@ -98,9 +88,7 @@
                                 <div class="col">
                                     <div class="mb-3">
                                         <label for="inputTipologia" class="form-label">Tipologia</label>
-                                        <select class="form-select" id="inputTipologia" name="inputTipologia" required>
-                                        <?php echo($opzioniTipologia); ?>
-                                    </select>
+                                        <input type="text" class="form-control" id="inputTipologia" name="inputTipologia" placeholder="es. Alimentazione" required>
                                     </div>
                                 </div>
                                 <div class="col">
@@ -115,9 +103,7 @@
                                 <div class="col">
                                     <div class="mb-3">
                                         <label for="inputReparto" class="form-label">Reparto</label>
-                                        <select class="form-select" id="inputReparto" name="inputReparto" required>
-                                        <?php echo($opzioniReparto); ?>
-                                    </select>
+                                        <input type="text" class="form-control" id="inputReparto" name="inputReparto" placeholder="es. Reparto A" required>
                                     </div>
                                 </div>
                                 <div class="col">
