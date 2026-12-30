@@ -20,12 +20,12 @@
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
                 switch($sc){
                     case "cancellaFornitore":{
-                        $idFornitore = $_REQUEST['idFornitore'];
+                        $codicefiscale = $_REQUEST['CodiceFiscale'];
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "DELETE FROM fornitori WHERE id=?";
+                        $sql = "DELETE FROM fornitori WHERE CodiceFiscale=?";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("i", $idFornitore);
+                        $stmt->bind_param("s", $codicefiscale);
 
                         if($stmt->execute())
                             echo('<div class="alert alert-success text-center"><h3>Fornitore cancellato</h3><h5>Verifica in Lista Fornitori</h5></div>');
@@ -35,11 +35,14 @@
                         break;
                     }
                     default:{
-                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
+                        if(isset($_REQUEST['CodiceFiscale'])) $id = $_REQUEST['CodiceFiscale']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM fornitori WHERE id = $id";
-                        $rs = $db->query($sql);
+                        $sql = "SELECT * FROM fornitori WHERE CodiceFiscale = ?";
+                        $stmt = $db->prepare($sql);
+                        $stmt->bind_param("s", $id);
+                        $stmt->execute();
+                        $rs = $stmt->get_result();
 
                         if($rs->num_rows > 0){
                             $record = $rs->fetch_assoc();
@@ -52,7 +55,7 @@
                                     <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
                                 </tbody>
                             </table>
-                            <a class="btn btn-outline-danger" href="fornitore.php?scelta=cancellaFornitore&idFornitore='.$record['id'].'" role="button">Elimina Fornitore</a>');
+                            <a class="btn btn-outline-danger" href="fornitore.php?scelta=cancellaFornitore&CodiceFiscale='.$record['CodiceFiscale'].'" role="button">Elimina Fornitore</a>');
                         }
                         else{
                             echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');

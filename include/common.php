@@ -10,13 +10,13 @@ function NavBar(){
             <a class="navbar-brand" href="index.php">Magazzino Ricambi</a>
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="index.php">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="clienti.php?scelta=listaClienti">Clienti</a>
+                    <a class="nav-link" aria-current="page" href="articoli.php?scelta=listaArticoli">Articoli</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="fornitori.php?scelta=listaFornitori">Fornitori</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="clienti.php?scelta=listaClienti">Clienti</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="ordini.php?scelta=listaOrdini">Ordini</a>
