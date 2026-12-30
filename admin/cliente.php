@@ -42,7 +42,7 @@
 
                         $flag = null;
                         while($record = $rs->fetch_assoc()){
-                            if($record['Email'] === $email){
+                            if($record['Email'] == $email){
                                 $flag = $record;
                             }
                         }

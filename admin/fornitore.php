@@ -42,7 +42,7 @@
 
                         $flag = null;
                         while($record = $rs->fetch_assoc()){
-                            if($record['CodiceFiscale'] === $id){
+                            if($record['CodiceFiscale'] == $id){
                                 $flag = $record;
                             }
                         }
