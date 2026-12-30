@@ -38,23 +38,29 @@
                         if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM articoli WHERE id = $id";
-                        $rs = $db->query($sql);
+                        $rs = $db->query("SELECT * FROM articoli");
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
+                        $flag = null;
+                        while($record = $rs->fetch_assoc()){
+                            if($record['ID'] == $id){
+                                $flag = $record;
+                            }
+                        }
+
+                        if($flag !== null){
+                            $record = $flag;
                             echo('<table class="table table-striped">
                                 <tbody>
-                                    <tr><th scope="row">ID</th><td>'.$record['id'].'</td></tr>
-                                    <tr><th scope="row">Nome</th><td>'.$record['nome'].'</td></tr>
-                                    <tr><th scope="row">Prezzo</th><td>'.$record['prezzo'].'</td></tr>
-                                    <tr><th scope="row">Tipologie</th><td>'.$record['tipologie'].'</td></tr>
-                                    <tr><th scope="row">Unità</th><td>'.$record['unità'].'</td></tr>
-                                    <tr><th scope="row">Reparto</th><td>'.$record['reparto'].'</td></tr>
-                                    <tr><th scope="row">Fornitore</th><td>'.$record['fornitore'].'</td></tr>
+                                    <tr><th scope="row">ID</th><td>'.$record['ID'].'</td></tr>
+                                    <tr><th scope="row">Nome</th><td>'.$record['Nome'].'</td></tr>
+                                    <tr><th scope="row">Prezzo</th><td>'.$record['Prezzo'].'</td></tr>
+                                    <tr><th scope="row">Tipologia</th><td>'.$record['Tipologia'].'</td></tr>
+                                    <tr><th scope="row">Unità</th><td>'.$record['Unità'].'</td></tr>
+                                    <tr><th scope="row">Reparto</th><td>'.$record['Reparto'].'</td></tr>
+                                    <tr><th scope="row">Fornitore</th><td>'.$record['Fornitore'].'</td></tr>
                                 </tbody>
                             </table>
-                            <a class="btn btn-outline-danger" href="articolo.php?scelta=cancellaArticolo&idArticolo='.$record['id'].'" role="button">Elimina Articolo</a>');
+                            <a class="btn btn-outline-danger" href="articolo.php?scelta=cancellaArticolo&idArticolo='.$record['ID'].'" role="button">Elimina Articolo</a>');
                         }
                         else{
                             echo('<div class="alert alert-warning" role="alert"><h4>Articolo non trovato!</h4></div>');

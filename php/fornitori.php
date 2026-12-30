@@ -14,6 +14,7 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Fornitori</h3>
+                <a class="btn btn-outline-primary" href="fornitori.php?scelta=aggiungiFornitore" role="button">Aggiungi Fornitore</a>
             </div>
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
@@ -31,6 +32,7 @@
                                     <th scope="col">Codice Fiscale/Partita IVA</th>
                                     <th scope="col">Ragione Sociale</th>
                                     <th scope="col">Indirizzo</th>
+                                    <th scope="col">Specializzazione</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Numero Telefono</th>
                                     </tr>
@@ -39,8 +41,9 @@
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
                                         <th scope="row">'.$record['CodiceFiscale'].'</th>
-                                        <td><a href="fornitore.php?scelta=dettaglioFornitore&id='.$record['id'].'">'.$record['RagioneSociale'].'</a></td>
+                                        <td><a href="fornitore.php?scelta=dettaglioFornitore&CodiceFiscale='.$record['CodiceFiscale'].'">'.$record['RagioneSociale'].'</a></td>
                                         <td>'.$record['Indirizzo'].'</td>
+                                        <td>'.$record['Specializzazione'].'</td>
                                         <td>'.$record['Email'].'</td>
                                         <td>'.$record['NumeroTelefono'].'</td>
                                     </tr>');

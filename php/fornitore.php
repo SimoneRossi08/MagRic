@@ -18,33 +18,36 @@
             </div>
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
-                switch($sc){
-                    default:{
-                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
+                    if(isset($_REQUEST['CodiceFiscale'])) $id = $_REQUEST['CodiceFiscale']; else $id = 0;
 
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM fornitori WHERE id = $id";
-                        $rs = $db->query($sql);
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                    $rs = $db->query("SELECT * FROM fornitori");
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
-                            echo('<table class="table table-striped">
-                                <tbody>
-                                    <tr><th scope="row">Codice Fiscale/Partita IVA</th><td>'.$record['CodiceFiscale'].'</td></tr>
-                                    <tr><th scope="row">Ragione Sociale</th><td>'.$record['RagioneSociale'].'</td></tr>
-                                    <tr><th scope="row">Indirizzo</th><td>'.$record['Indirizzo'].'</td></tr>
-                                    <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
-                                    <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
-                                </tbody>
-                            </table>');
+                    $flag = null;
+                    while($record = $rs->fetch_assoc()){
+                        if($record['CodiceFiscale'] == $id){
+                            $flag = $record;
                         }
-                        else{
-                            echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
-                        }
-                        $db->close();
-                        break;
                     }
-                }
+
+                    if($flag !== null){
+                        $record = $flag;
+                        echo('<table class="table table-striped">
+                            <tbody>
+                                <tr><th scope="row">Codice Fiscale/Partita IVA</th><td>'.$record['CodiceFiscale'].'</td></tr>
+                                <tr><th scope="row">Ragione Sociale</th><td>'.$record['RagioneSociale'].'</td></tr>
+                                <tr><th scope="row">Indirizzo</th><td>'.$record['Indirizzo'].'</td></tr>
+                                <tr><th scope="row">Specializzazione</th><td>'.$record['Specializzazione'].'</td></tr>
+                                <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
+                                <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
+                            </tbody>
+                        </table>
+                        <a class="btn btn-outline-danger" href="fornitore.php?scelta=cancellaFornitore&CodiceFiscale='.$record['CodiceFiscale'].'" role="button">Elimina Fornitore</a>');
+                    }
+                    else{
+                        echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
+                    }
+                    $db->close();
             ?>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
