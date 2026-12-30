@@ -31,7 +31,7 @@
                                     <tr>
                                     <th scope="col">Codice Fiscale/Partita IVA</th>
                                     <th scope="col">Ragione Sociale</th>
-                                    <th scope="col">Cognome</th>
+                                    <th scope="col">Indirizzo</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Numero Telefono</th>
                                     </tr>
@@ -76,8 +76,8 @@
                             <div class="row">
                                 <div class="col">
                                     <div class="mb-3">
-                                        <label for="inputCognome" class="form-label">Cognome</label>
-                                        <input type="text" class="form-control" id="inputCognome" name="inputCognome" placeholder="es. Rossi">
+                                        <label for="inputIndirizzo" class="form-label">Indirizzo</label>
+                                        <input type="text" class="form-control" id="inputIndirizzo" name="inputIndirizzo" placeholder="es. Via Roma, 1">
                                     </div>
                                 </div>
                                 <div class="col">
@@ -107,15 +107,15 @@
                     case "aggiuntaFornitore":{
                         $codiceFiscale = $_REQUEST['inputCodiceFiscale'];
                         $ragioneSociale = $_REQUEST['inputRagioneSociale'];
-                        $cognome = $_REQUEST['inputCognome'];
+                        $indirizzo = $_REQUEST['inputIndirizzo'];
                         $email = $_REQUEST['inputEmail'];
                         $telefono = $_REQUEST['inputTelefono'];
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO fornitori(codice_fiscale, ragione_sociale, cognome, email, numero_telefono) VALUES(?,?,?,?,?)";
+                        $sql = "INSERT INTO fornitori(CodiceFiscale, RagioneSociale, Indirizzo, Email, NumeroTelefono) VALUES(?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("sssss", $codiceFiscale, $ragioneSociale, $cognome, $email, $telefono);
+                        $stmt->bind_param("sssss", $codiceFiscale, $ragioneSociale, $indirizzo, $email, $telefono);
 
                         if($stmt->execute())
                             echo('<div class="alert alert-success text-center"><h3>Nuovo fornitore inserito correttamente</h3><h5>Verifica in Lista Fornitori</h5></div>');

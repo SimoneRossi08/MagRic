@@ -89,7 +89,7 @@
 
                             <div class="row">
                                 <div class="col text-center">
-                                    <input type="hidden" name="scelta" value="aggiungiCliente">
+                                    <input type="hidden" name="scelta" value="aggiuntaCliente">
                                     <button type="submit" class="btn btn-primary">Aggiungi il nuovo Cliente</button>
                                 </div>
                             </div>
@@ -97,7 +97,7 @@
                         <?php
                         break;
                     }
-                    case "aggiungiCliente":{
+                    case "aggiuntaCliente":{
                         $nome = $_REQUEST['inputNome'];
                         $cognome = $_REQUEST['inputCognome'];
                         $email = $_REQUEST['inputEmail'];
@@ -105,7 +105,7 @@
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO clienti(nome, cognome, email, numero_telefono) VALUES(?,?,?,?)";
+                        $sql = "INSERT INTO clienti(Nome, Cognome, Email, NumeroTelefono) VALUES(?,?,?,?)";
                         $stmt = $db->prepare($sql);
                         $stmt->bind_param("ssss", $nome, $cognome, $email, $telefono);
 
