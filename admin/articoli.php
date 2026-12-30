@@ -61,15 +61,17 @@
                     }
                     case "aggiungiArticolo":{
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $opzioniTipologia = "";
                         $rs = $db->query("SELECT DISTINCT Tipologia FROM articoli");
                         while($record = $rs->fetch_assoc()){
-                            $opzioniTipologia .= '<option value="'.$record['Tipologia'].'">'.$record['Tipologia'].'</option>';
+                            echo('<option value="'.$record['Tipologia'].'">'.$record['Tipologia'].'</option>');
                         }
-                        $opzioniReparto = "";
                         $rs = $db->query("SELECT DISTINCT Reparto FROM articoli");
                         while($record = $rs->fetch_assoc()){
-                            $opzioniReparto .= '<option value="'.$record['Reparto'].'">'.$record['Reparto'].'</option>';
+                            echo('<option value="'.$record['Reparto'].'">'.$record['Reparto'].'</option>');
+                        }
+                        $rs = $db->query("SELECT DISTINCT Fornitore FROM articoli");
+                        while($record = $rs->fetch_assoc()){
+                            echo('<option value="'.$record['Fornitore'].'">'.$record['Fornitore'].'</option>');
                         }
                         $db->close();
                         ?>
@@ -110,7 +112,7 @@
                                 <div class="col">
                                     <div class="mb-3">
                                         <label for="inputReparto" class="form-label">Reparto</label>
-                                        <<select class="form-select" id="inputReparto" name="inputReparto" required>
+                                        <select class="form-select" id="inputReparto" name="inputReparto" required>
                                         <?php echo($opzioniReparto); ?>
                                     </select>
                                     </div>
