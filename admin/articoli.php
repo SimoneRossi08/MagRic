@@ -32,7 +32,7 @@
                                         <th scope="col">ID</th>
                                         <th scope="col">Nome</th>
                                         <th scope="col">Prezzo</th>
-                                        <th scope="col">Tipologie</th>
+                                        <th scope="col">Tipologia</th>
                                         <th scope="col">Unità</th>
                                         <th scope="col">Reparto</th>
                                         <th scope="col">Fornitore</th>
@@ -41,13 +41,13 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <th scope="row">'.$record['id'].'</th>
-                                        <td><a href="articolo.php?id='.$record['id'].'">'.$record['nome'].'</a></td>
-                                        <td>'.$record['prezzo'].'</td>
-                                        <td>'.$record['tipologie'].'</td>
-                                        <td>'.$record['unità'].'</td>
-                                        <td>'.$record['reparto'].'</td>
-                                        <td>'.$record['fornitore'].'</td>
+                                        <th scope="row">'.$record['ID'].'</th>
+                                        <td><a href="articolo.php?id='.$record['ID'].'">'.$record['Nome'].'</a></td>
+                                        <td>'.$record['Prezzo'].'</td>
+                                        <td>'.$record['Tipologia'].'</td>
+                                        <td>'.$record['Unità'].'</td>
+                                        <td>'.$record['Reparto'].'</td>
+                                        <td>'.$record['Fornitore'].'</td>
                                     </tr>');
                                 }
                                 echo('</tbody>
@@ -80,8 +80,8 @@
                             <div class="row">
                                 <div class="col">
                                     <div class="mb-3">
-                                        <label for="inputTipologie" class="form-label">Tipologie</label>
-                                        <input type="text" class="form-control" id="inputTipologie" name="inputTipologie" placeholder="es. Filtri">
+                                        <label for="inputTipologia" class="form-label">Tipologia</label>
+                                        <input type="text" class="form-control" id="inputTipologia" name="inputTipologia" placeholder="es. Filtri">
                                     </div>
                                 </div>
                                 <div class="col">
@@ -120,16 +120,16 @@
                     case "aggiuntaArticolo":{
                         $nome = $_REQUEST['inputNome'];
                         $prezzo = $_REQUEST['inputPrezzo'];
-                        $tipologie = $_REQUEST['inputTipologie'];
+                        $tipologia = $_REQUEST['inputTipologia'];
                         $unita = $_REQUEST['inputUnita'];
                         $reparto = $_REQUEST['inputReparto'];
                         $fornitore = $_REQUEST['inputFornitore'];
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO articoli(nome, prezzo, tipologie, `unità`, reparto, fornitore) VALUES(?,?,?,?,?,?)";
+                        $sql = "INSERT INTO articoli(Nome, Prezzo, Tipologia, `Unità`, Reparto, Fornitore) VALUES(?,?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("ssssss", $nome, $prezzo, $tipologie, $unita, $reparto, $fornitore);
+                        $stmt->bind_param("ssssss", $nome, $prezzo, $tipologia, $unita, $reparto, $fornitore);
 
                         if($stmt->execute())
                             echo('<div class="alert alert-success text-center"><h3>Nuovo articolo inserito correttamente</h3><h5>Verifica in Lista Articoli</h5></div>');
