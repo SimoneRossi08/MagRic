@@ -61,17 +61,20 @@
                     }
                     case "aggiungiArticolo":{
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                        $opzioniTipologia = "";
                         $rs = $db->query("SELECT DISTINCT Tipologia FROM articoli");
                         while($record = $rs->fetch_assoc()){
-                            echo('<option value="'.$record['Tipologia'].'">'.$record['Tipologia'].'</option>');
+                            $opzioniTipologia .= '<option value="'.$record['Tipologia'].'">'.$record['Tipologia'].'</option>';
                         }
+                        $opzioniReparto = "";
                         $rs = $db->query("SELECT DISTINCT Reparto FROM articoli");
                         while($record = $rs->fetch_assoc()){
-                            echo('<option value="'.$record['Reparto'].'">'.$record['Reparto'].'</option>');
+                            $opzioniReparto .= '<option value="'.$record['Reparto'].'">'.$record['Reparto'].'</option>';
                         }
-                        $rs = $db->query("SELECT DISTINCT Fornitore FROM articoli");
+                        $opzioniFornitore = "";
+                        $rs = $db->query("SELECT RagioneSociale FROM fornitori");
                         while($record = $rs->fetch_assoc()){
-                            echo('<option value="'.$record['Fornitore'].'">'.$record['Fornitore'].'</option>');
+                            $opzioniFornitore .= '<option value="'.$record['RagioneSociale'].'">'.$record['RagioneSociale'].'</option>';
                         }
                         $db->close();
                         ?>
@@ -121,7 +124,7 @@
                                     <div class="mb-3">
                                         <label for="inputFornitore" class="form-label">Fornitore</label>
                                         <select class="form-select" id="inputFornitore" name="inputFornitore" required>
-                                            <?php echo($opzioni); ?>
+                                            <?php echo($opzioniFornitore); ?>
                                         </select>
                                     </div>
                                 </div>
