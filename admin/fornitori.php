@@ -40,7 +40,7 @@
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
                                         <th scope="row">'.$record['CodiceFiscale'].'</th>
-                                        <td><a href="fornitore.php?scelta=dettaglioFornitore&id='.$record['id'].'">'.$record['RagioneSociale'].'</a></td>
+                                        <td><a href="fornitore.php?scelta=dettaglioFornitore&CodiceFiscale='.$record['CodiceFiscale'].'">'.$record['RagioneSociale'].'</a></td>
                                         <td>'.$record['Indirizzo'].'</td>
                                         <td>'.$record['Email'].'</td>
                                         <td>'.$record['NumeroTelefono'].'</td>
