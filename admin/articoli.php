@@ -43,7 +43,7 @@
                                     echo('<tr>
                                         <th scope="row">'.$record['ID'].'</th>
                                         <td><a href="articolo.php?id='.$record['ID'].'">'.$record['Nome'].'</a></td>
-                                        <td>'.$record['Prezzo'].'</td>
+                                        <td>'.$record['Prezzo'].'€</td>
                                         <td>'.$record['Tipologia'].'</td>
                                         <td>'.$record['Unità'].'</td>
                                         <td>'.$record['Reparto'].'</td>
