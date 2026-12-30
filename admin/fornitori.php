@@ -32,6 +32,7 @@
                                     <th scope="col">Codice Fiscale/Partita IVA</th>
                                     <th scope="col">Ragione Sociale</th>
                                     <th scope="col">Indirizzo</th>
+                                    <th scope="col">Specializzazione</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Numero Telefono</th>
                                     </tr>
@@ -42,6 +43,7 @@
                                         <th scope="row">'.$record['CodiceFiscale'].'</th>
                                         <td><a href="fornitore.php?scelta=dettaglioFornitore&CodiceFiscale='.$record['CodiceFiscale'].'">'.$record['RagioneSociale'].'</a></td>
                                         <td>'.$record['Indirizzo'].'</td>
+                                        <td>'.$record['Specializzazione'].'</td>
                                         <td>'.$record['Email'].'</td>
                                         <td>'.$record['NumeroTelefono'].'</td>
                                     </tr>');
@@ -82,6 +84,14 @@
                                 </div>
                                 <div class="col">
                                     <div class="mb-3">
+                                        <label for="inputSpecializzazione" class="form-label">Specializzazione</label>
+                                        <input type="text" class="form-control" id="inputSpecializzazione" name="inputSpecializzazione" placeholder="es. Fotocamera">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3">
                                         <label for="inputEmail" class="form-label">Email</label>
                                         <input type="email" class="form-control" id="inputEmail" name="inputEmail" placeholder="es. info@rossiricambi.it" required>
                                     </div>
@@ -108,14 +118,15 @@
                         $codiceFiscale = $_REQUEST['inputCodiceFiscale'];
                         $ragioneSociale = $_REQUEST['inputRagioneSociale'];
                         $indirizzo = $_REQUEST['inputIndirizzo'];
+                        $specializzazione = $_REQUEST['inputSpecializzazione'];
                         $email = $_REQUEST['inputEmail'];
                         $telefono = $_REQUEST['inputTelefono'];
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO fornitori(CodiceFiscale, RagioneSociale, Indirizzo, Email, NumeroTelefono) VALUES(?,?,?,?,?)";
+                        $sql = "INSERT INTO fornitori(CodiceFiscale, RagioneSociale, Indirizzo, Specializzazione, Email, NumeroTelefono) VALUES(?,?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("sssss", $codiceFiscale, $ragioneSociale, $indirizzo, $email, $telefono);
+                        $stmt->bind_param("ssssss", $codiceFiscale, $ragioneSociale, $indirizzo, $specializzazione, $email, $telefono);
 
                         if($stmt->execute())
                             echo('<div class="alert alert-success text-center"><h3>Nuovo fornitore inserito correttamente</h3><h5>Verifica in Lista Fornitori</h5></div>');
