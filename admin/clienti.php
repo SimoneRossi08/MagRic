@@ -38,7 +38,7 @@
                                 <tbody>');
                                 while($record = $rs->fetch_assoc()){
                                     echo('<tr>
-                                        <td><a href="cliente.php?id='.$record['id'].'">'.$record['Nome'].'</a></td>
+                                        <td><a href="cliente.php?Email='.$record['Email'].'">'.$record['Nome'].'</a></td>
                                         <td>'.$record['Cognome'].'</td>
                                         <td>'.$record['Email'].'</td>
                                         <td>'.$record['NumeroTelefono'].'</td>
