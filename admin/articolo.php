@@ -35,7 +35,7 @@
                         break;
                     }
                     default:{
-                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['ID']; else $id = 0;
+                        if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                         $sql = "SELECT * FROM articoli WHERE ID = $id";
