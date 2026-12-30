@@ -38,11 +38,17 @@
                         if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM articoli WHERE ID = $id";
-                        $rs = $db->query($sql);
+                        $rs = $db->query("SELECT * FROM articoli");
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
+                        $flag = null;
+                        while($record = $rs->fetch_assoc()){
+                            if($record['ID'] === $id){
+                                $flag = $record;
+                            }
+                        }
+
+                        if($flag !== null){
+                            $record = $flag;
                             echo('<table class="table table-striped">
                                 <tbody>
                                     <tr><th scope="row">ID</th><td>'.$record['ID'].'</td></tr>

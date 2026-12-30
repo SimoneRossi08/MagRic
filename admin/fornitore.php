@@ -38,19 +38,23 @@
                         if(isset($_REQUEST['CodiceFiscale'])) $id = $_REQUEST['CodiceFiscale']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM fornitori WHERE CodiceFiscale = ?";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("s", $id);
-                        $stmt->execute();
-                        $rs = $stmt->get_result();
+                        $rs = $db->query("SELECT * FROM fornitori");
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
+                        $flag = null;
+                        while($record = $rs->fetch_assoc()){
+                            if($record['CodiceFiscale'] === $id){
+                                $flag = $record;
+                            }
+                        }
+
+                        if($flag !== null){
+                            $record = $flag;
                             echo('<table class="table table-striped">
                                 <tbody>
                                     <tr><th scope="row">Codice Fiscale/Partita IVA</th><td>'.$record['CodiceFiscale'].'</td></tr>
                                     <tr><th scope="row">Ragione Sociale</th><td>'.$record['RagioneSociale'].'</td></tr>
                                     <tr><th scope="row">Indirizzo</th><td>'.$record['Indirizzo'].'</td></tr>
+                                    <tr><th scope="row">Specializzazione</th><td>'.$record['Specializzazione'].'</td></tr>
                                     <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
                                     <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
                                 </tbody>

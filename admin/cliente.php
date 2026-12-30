@@ -38,11 +38,17 @@
                         if(isset($_REQUEST['Email'])) $email = $_REQUEST['Email']; else $email = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM clienti WHERE email = '$email'";
-                        $rs = $db->query($sql);
+                        $rs = $db->query("SELECT * FROM clienti");
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
+                        $flag = null;
+                        while($record = $rs->fetch_assoc()){
+                            if($record['Email'] === $email){
+                                $flag = $record;
+                            }
+                        }
+
+                        if($flag !== null){
+                            $record = $flag;
                             echo('<table class="table table-striped">
                                 <tbody>
                                     <tr><th scope="row">Nome</th><td>'.$record['Nome'].'</td></tr>
