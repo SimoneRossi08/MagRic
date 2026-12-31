@@ -23,19 +23,23 @@
                         if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                        $sql = "SELECT * FROM ordini WHERE id = $id";
-                        $rs = $db->query($sql);
+                        $ordini = "SELECT * FROM ordini WHERE id = $id";
+                        $dettagli = "SELECT * FROM dettagliordini WHERE IdOrdine = $id";
+                        $rsOrdine = $db->query($ordini);
+                        $rsDettagli = $db->query($dettagli);
 
-                        if($rs->num_rows > 0){
-                            $record = $rs->fetch_assoc();
+                        if($rsOrdine->num_rows > 0){
+                            $recordOrdine = $rsOrdine->fetch_assoc();
+                            $recordDettagli = $rsDettagli->fetch_assoc();
                             echo('<table class="table table-striped">
                                 <tbody>
-                                    <tr><th scope="row">ID</th><td>'.$record['ID'].'</td></tr>
-                                    <tr><th scope="row">Articolo</th><td>'.$record['IdArticolo'].'</td></tr>
-                                    <tr><th scope="row">Data Ordine</th><td>'.$record['DataOrdine'].'</td></tr>
-                                    <tr><th scope="row">Data Consegna</th><td>'.$record['DataConsegna'].'</td></tr>
-                                    <tr><th scope="row">Consegnato</th><td>'.$record['Consegnato'].'</td></tr>
-                                    <tr><th scope="row">Email Cliente</th><td>'.$record['EmailCliente'].'</td></tr>
+                                    <tr><th scope="row">ID</th><td>'.$recordOrdine['ID'].'</td></tr>
+                                    <tr><th scope="row">Articolo</th><td><a href="articolo.php?id='.$recordDettagli['IdArticolo'].'">'.$recordDettagli['IdArticolo'].'</a></td></tr>
+                                    <tr><th scope="row">Quantità</th><td>'.$recordDettagli['Quantita'].'</td></tr>
+                                    <tr><th scope="row">Data Ordine</th><td>'.$recordOrdine['DataOrdine'].'</td></tr>
+                                    <tr><th scope="row">Data Consegna</th><td>'.$recordOrdine['DataConsegna'].'</td></tr>
+                                    <tr><th scope="row">Consegnato</th><td>'.$recordOrdine['Consegnato'].'</td></tr>
+                                    <tr><th scope="row">Email Cliente</th><td>'.$recordOrdine['EmailCliente'].'</td></tr>
                                 </tbody>
                             </table>');
                         }
