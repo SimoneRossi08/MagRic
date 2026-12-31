@@ -143,7 +143,7 @@
 
                         $sql = "INSERT INTO ordini(DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?)";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("issis",$dataOrdine, $dataConsegna, $consegnato, $emailCliente);
+                        $stmt->bind_param("ssis",$dataOrdine, $dataConsegna, $consegnato, $emailCliente);
                         $flag = $stmt->execute();
 
                         if($flag){
