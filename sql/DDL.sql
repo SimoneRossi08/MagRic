@@ -42,5 +42,7 @@ CREATE TABLE DettagliOrdini(
     Quantita INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordini(ID),
+        ON DELETE CASCADE
     FOREIGN KEY (IdArticolo) REFERENCES Articoli(ID)
+        ON DELETE CASCADE
 );

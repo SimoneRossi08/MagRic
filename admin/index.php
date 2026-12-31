@@ -40,7 +40,7 @@
                         echo('<ul class="list-group list-group-flush">');
                         $i = 0;
                         while($i < 3 && $record = $rs->fetch_assoc()){
-                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="fornitore.php?Email='.$record['CodiceFiscale'].'">'.$record['RagioneSociale'].' '.$record['Indirizzo'].'</a></li>');
+                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="fornitore.php?scelta=dettaglioFornitore&CodiceFiscale='.$record['CodiceFiscale'].'">'.$record['RagioneSociale'].' '.$record['Indirizzo'].'</a></li>');
                             $i++;
                         }
                         echo('</ul>');
@@ -57,7 +57,7 @@
                         echo('<ul class="list-group list-group-flush">');
                         $i = 0;
                         while($i < 3 && $record = $rs->fetch_assoc()){
-                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="ordine.php?ID='.$record['ID'].'">'.$record['DataOrdine'].' '.$record['DataConsegna'].' '.$record['Consegnato'].' '.$record['EmailCliente'].'</a></li>');
+                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="ordine.php?scelta=dettaglioOrdine&id='.$record['ID'].'">'.$record['DataOrdine'].' '.$record['DataConsegna'].' '.$record['Consegnato'].' '.$record['EmailCliente'].'</a></li>');
                             $i++;
                         }
                         echo('</ul>');
@@ -83,7 +83,7 @@
                     if($rs->num_rows > 0){
                         echo('<ul class="list-group list-group-flush">');
                         while($record = $rs->fetch_assoc()){
-                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="articolo.php?ID='.$record['ID'].'">'.$record['Nome'].' '.$record['Prezzo'].'€ '.$record['Tipologia'].' '.$record['Fornitore'].'</a></li>');
+                            echo('<li class="list-group-item bg-transparent px-0 text-nowrap text-truncate"><a href="articolo.php?id='.$record['ID'].'">'.$record['Nome'].' '.$record['Prezzo'].'€ '.$record['Tipologia'].' '.$record['Fornitore'].'</a></li>');
                         }
                         echo('</ul>');
                     }
