@@ -19,21 +19,6 @@
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
                 switch($sc){
-                    case "cancellaOrdine":{
-                        $idOrdine = $_REQUEST['idOrdine'];
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-
-                        $sql = "DELETE FROM ordini WHERE id=?";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("i", $idOrdine);
-
-                        if($stmt->execute())
-                            echo('<div class="alert alert-success text-center"><h3>Ordine cancellato</h3><h5>Verifica in Lista Ordini</h5></div>');
-                        else
-                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione ordine</h3></div>');
-                        $db->close();
-                        break;
-                    }
                     default:{
                         if(isset($_REQUEST['id'])) $id = (int)$_REQUEST['id']; else $id = 0;
 
@@ -52,8 +37,7 @@
                                     <tr><th scope="row">Consegnato</th><td>'.$record['Consegnato'].'</td></tr>
                                     <tr><th scope="row">Email Cliente</th><td>'.$record['EmailCliente'].'</td></tr>
                                 </tbody>
-                            </table>
-                            <a class="btn btn-outline-danger" href="ordine.php?scelta=cancellaOrdine&idOrdine='.$record['ID'].'" role="button">Elimina Ordine</a>');
+                            </table>');
                         }
                         else{
                             echo('<div class="alert alert-warning" role="alert"><h4>Ordine non trovato!</h4></div>');

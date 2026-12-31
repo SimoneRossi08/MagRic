@@ -19,21 +19,6 @@
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
                 switch($sc){
-                    case "cancellaCliente":{
-                        $emailCliente = $_REQUEST['Email'];
-                        $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-
-                        $sql = "DELETE FROM clienti WHERE email=?";
-                        $stmt = $db->prepare($sql);
-                        $stmt->bind_param("s", $emailCliente);
-
-                        if($stmt->execute())
-                            echo('<div class="alert alert-success text-center"><h3>Cliente cancellato</h3><h5>Verifica in Lista Clienti</h5></div>');
-                        else
-                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione cliente</h3></div>');
-                        $db->close();
-                        break;
-                    }
                     default:{
                         if(isset($_REQUEST['Email'])) $email = $_REQUEST['Email']; else $email = 0;
 
@@ -56,8 +41,7 @@
                                     <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
                                     <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
                                 </tbody>
-                            </table>
-                            <a class="btn btn-outline-danger" href="cliente.php?scelta=cancellaCliente&Email='.$record['Email'].'" role="button">Elimina Cliente</a>');
+                            </table>');
                         }
                         else{
                             echo('<div class="alert alert-warning" role="alert"><h4>Cliente non trovato!</h4></div>');

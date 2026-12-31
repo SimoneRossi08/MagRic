@@ -14,7 +14,6 @@
         <div class="container-fluid px-5 mt-3 mb-3">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <h3 class="mb-0 me-3">Lista Fornitori</h3>
-                <a class="btn btn-outline-primary" href="fornitori.php?scelta=aggiungiFornitore" role="button">Aggiungi Fornitore</a>
             </div>
             <?php
                 if(isset($_REQUEST['scelta'])) $sc = $_REQUEST['scelta']; else $sc = null;
@@ -26,7 +25,7 @@
 
                         if($rs->num_rows > 0){
                             echo('<table class="table table-striped">
-                                <caption>Fornitori presenti: '.$rs->num_rows.'</caption>
+                                <caption style="color: white;">Fornitori presenti: '.$rs->num_rows.'</caption>
                                 <thead>
                                     <tr>
                                     <th scope="col">Codice Fiscale/Partita IVA</th>

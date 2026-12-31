@@ -26,7 +26,7 @@
 
                         if($rs->num_rows > 0){
                             echo('<table class="table table-striped">
-                                <caption>Articoli presenti: '.$rs->num_rows.'</caption>
+                                <caption style="color: white;>Articoli presenti: '.$rs->num_rows.'</caption>
                                 <thead>
                                     <tr>
                                         <th scope="col">ID</th>

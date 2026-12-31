@@ -29,7 +29,6 @@
                             $flag = $record;
                         }
                     }
-
                     if($flag !== null){
                         $record = $flag;
                         echo('<table class="table table-striped">
@@ -41,8 +40,7 @@
                                 <tr><th scope="row">Email</th><td>'.$record['Email'].'</td></tr>
                                 <tr><th scope="row">Numero Telefono</th><td>'.$record['NumeroTelefono'].'</td></tr>
                             </tbody>
-                        </table>
-                        <a class="btn btn-outline-danger" href="fornitore.php?scelta=cancellaFornitore&CodiceFiscale='.$record['CodiceFiscale'].'" role="button">Elimina Fornitore</a>');
+                        </table>');
                     }
                     else{
                         echo('<div class="alert alert-warning" role="alert"><h4>Fornitore non trovato!</h4></div>');
