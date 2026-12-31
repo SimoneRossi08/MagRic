@@ -150,7 +150,7 @@
                             $idOrdine = $db->insert_id;
                             $sql = "INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantita) VALUES(?,?,?)";
                             $stmt = $db->prepare($sql);
-                            $stmt->bind_param("iiii",$idOrdine, $idArticolo, $quantita);
+                            $stmt->bind_param("iii",$idOrdine, $idArticolo, $quantita);
                             $flag = $stmt->execute();
                         }
 
