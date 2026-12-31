@@ -19,7 +19,7 @@ CREATE TABLE Articoli(
     Nome VARCHAR(50) NOT NULL,
     Prezzo DECIMAL(10,2) NOT NULL,
     Tipologia VARCHAR(50) NOT NULL,
-    Unità INT NOT NULL,
+    Unita INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
     Fornitore VARCHAR(50) NOT NULL,
     FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale)
@@ -39,7 +39,7 @@ CREATE TABLE Ordini(
 CREATE TABLE DettagliOrdini(
     IdOrdine INT UNSIGNED,
     IdArticolo INT UNSIGNED,
-    Quantità INT UNSIGNED NOT NULL DEFAULT 1,
+    Quantita INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordini(ID),
     FOREIGN KEY (IdArticolo) REFERENCES Articoli(ID)

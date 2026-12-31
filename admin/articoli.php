@@ -45,7 +45,7 @@
                                         <td><a href="articolo.php?id='.$record['ID'].'">'.$record['Nome'].'</a></td>
                                         <td>'.$record['Prezzo'].'€</td>
                                         <td>'.$record['Tipologia'].'</td>
-                                        <td>'.$record['Unità'].'</td>
+                                        <td>'.$record['Unita'].'</td>
                                         <td>'.$record['Reparto'].'</td>
                                         <td>'.$record['Fornitore'].'</td>
                                     </tr>');
@@ -136,7 +136,7 @@
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO articoli(Nome, Prezzo, Tipologia, `Unità`, Reparto, Fornitore) VALUES(?,?,?,?,?,?)";
+                        $sql = "INSERT INTO articoli(Nome, Prezzo, Tipologia, `Unita`, Reparto, Fornitore) VALUES(?,?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
                         $stmt->bind_param("ssssss", $nome, $prezzo, $tipologia, $unita, $reparto, $fornitore);
 

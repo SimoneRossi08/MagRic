@@ -76,6 +76,12 @@
                                 </div>
                                 <div class="col">
                                     <div class="mb-3">
+                                        <label for="inputQuantita" class="form-label">Quantità</label>
+                                        <input type="text" class="form-control" id="inputQuantita" name="inputQuantita" placeholder="es. 10">
+                                    </div>
+                                </div> 
+                                <div class="col">
+                                    <div class="mb-3">
                                         <label for="inputEmailCliente" class="form-label">Cliente</label>
                                         <select class="form-select" id="inputEmailCliente" name="inputEmailCliente" aria-label="Selezione del cliente">
                                             <?php
@@ -89,7 +95,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="row">
                                 <div class="col">
                                     <div class="mb-3">
@@ -113,7 +118,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="row">
                                 <div class="col text-center">
                                     <input type="hidden" name="scelta" value="aggiuntaOrdine">
@@ -136,11 +140,19 @@
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO ordini(IdArticolo, DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?,?)";
+                        $sql = "INSERT INTO ordini(DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
-                        $stmt->bind_param("issis", $idArticolo, $dataOrdine, $dataConsegna, $consegnato, $emailCliente);
+                        $stmt->bind_param("issis",$dataOrdine, $dataConsegna, $consegnato, $emailCliente);
+                        $flag = $stmt->execute();
 
-                        if($stmt->execute())
+                        if($flag){
+                            $sql = "INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantita) VALUES(?,?,?)";
+                            $stmt = $db->prepare($sql);
+                            $stmt->bind_param("iiii",$idOrdine, $idArticolo, $quantita);
+                            $flag = $stmt->execute();
+                        }
+
+                        if($flag)
                             echo('<div class="alert alert-success text-center"><h3>Nuovo ordine inserito correttamente</h3><h5>Verifica in Lista Ordini</h5></div>');
                         else
                             echo('<div class="alert alert-warning text-center"><h3>ERRORE in aggiunta nuovo ordine</h3></div>');

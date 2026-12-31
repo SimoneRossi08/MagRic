@@ -4,7 +4,7 @@ VALUES('01234567890', 'MobileParts Italia Srl', 'Via Roma 12, 20100 Milano', 'Di
       ('03456789012', 'ConnectTech Srl', 'Corso Italia 8, 10100 Torino', 'Connettori', '0113456789', 'info@connecttech.it'),
       ('04567890123', 'CoverShop', 'Via Verdi 30, 40100 Bologna', 'Scocche e cover','0514567890', 'commerciale@covershop.it');
 
-INSERT INTO Articoli(Nome, Prezzo, Tipologia, Unità, Reparto, Fornitore)
+INSERT INTO Articoli(Nome, Prezzo, Tipologia, Unita, Reparto, Fornitore)
 VALUES('Display completo LCD/OLED', 89.90, 'Display', 50, 'Reparto1', 'MobileParts Italia Srl'),
       ('Batteria', 24.90, 'Alimentazione', 120, 'Reparto2', 'PowerCell Ricambi SpA'),
       ('Connettore di ricarica', 12.50, 'Alimentazione', 90, 'Reparto2', 'ConnectTech Srl'),
@@ -22,7 +22,7 @@ VALUES('2026-12-01 09:30:00', '2026-12-04 14:00:00', true, 'mirko.alessandrini@g
       ('2026-12-03 15:45:00', NULL, false, 'francesco.bianchi@gmail.com'),
       ('2026-12-04 18:20:00', '2026-12-08 12:15:00', true, 'paolo.bel088@email.com');
 
-INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantità)
+INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantita)
 VALUES(9, 9, 2),
       (10, 10, 1),
       (11, 11, 3),

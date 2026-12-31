@@ -55,7 +55,7 @@
                                     <tr><th scope="row">Nome</th><td>'.$record['Nome'].'</td></tr>
                                     <tr><th scope="row">Prezzo</th><td>'.$record['Prezzo'].'</td></tr>
                                     <tr><th scope="row">Tipologia</th><td>'.$record['Tipologia'].'</td></tr>
-                                    <tr><th scope="row">Unità</th><td>'.$record['Unità'].'</td></tr>
+                                    <tr><th scope="row">Unità</th><td>'.$record['Unita'].'</td></tr>
                                     <tr><th scope="row">Reparto</th><td>'.$record['Reparto'].'</td></tr>
                                     <tr><th scope="row">Fornitore</th><td>'.$record['Fornitore'].'</td></tr>
                                 </tbody>
