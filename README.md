@@ -1,70 +1,37 @@
-# Gestione di un magazzino di ricambi
+# MagRic - Gestione di un magazzino di ricambi
 
-Modello di dati per automatizzare la gestione del magazzino di una ditta di ricambi.
+Applicazione web in PHP e MySQL per gestire il magazzino di una ditta di ricambi: articoli, fornitori, clienti e ordini.
 
-## Descrizione
+## Struttura del progetto
 
-Il progetto definisce la struttura dei dati necessaria a gestire le attività di una ditta di ricambi. Il modello organizza le informazioni relative a tre entità principali:
-
-- **Articoli di magazzino**: i ricambi venduti dalla ditta.
-- **Fornitori**: le aziende che forniscono i ricambi.
-- **Clienti**: i clienti della ditta che acquistano i ricambi.
-
-## Obiettivi
-
-- Organizzare in modo coerente e non ridondante le informazioni del magazzino.
-- Collegare ogni articolo ai fornitori che lo forniscono.
-- Tenere traccia degli acquisti effettuati dai clienti.
-- Fornire una base solida per la consultazione e l'elaborazione dei dati.
+| Cartella | Contenuto |
+|---|---|
+| `admin/` | Pagine di gestione: consultazione, inserimento e cancellazione |
+| `php/` | Pagine di sola consultazione (lato utente) |
+| `include/` | Libreria comune: parametri del database e barra di navigazione |
+| `sql/` | Creazione delle tabelle (`DDL.sql`) e dati iniziali (`DML.sql`) |
+| `doc/` | Schema ER, modello logico e appunti |
+| `image/` | Immagini usate dalle pagine |
 
 ## Modello dei dati
 
-### Articolo
+| Tabella | Campi | Chiavi |
+|---|---|---|
+| Clienti | Email, Nome, Cognome, NumeroTelefono | PK: Email |
+| Fornitori | CodiceFiscale, RagioneSociale, Indirizzo, Specializzazione, NumeroTelefono, Email | PK: CodiceFiscale |
+| Articoli | ID, Nome, Prezzo, Tipologia, Unità, Reparto, Fornitore | PK: ID, FK: Fornitore → Fornitori(RagioneSociale) |
+| Ordini | ID, DataOrdine, DataConsegna, Consegnato, EmailCliente | PK: ID, FK: EmailCliente → Clienti(Email) |
+| DettagliOrdini | IdOrdine, IdArticolo, Quantità | PK: (IdOrdine, IdArticolo), FK verso Ordini e Articoli |
 
-| Campo | Descrizione |
-|---|---|
-| ID | Identificativo univoco dell'articolo |
-| Nome | Nome del ricambio |
-| Prezzo | Prezzo di vendita |
-| Tipologia | Categoria del ricambio |
-| Quantità | Giacenza disponibile |
-| Fornitore | Fornitore dell'articolo |
+`Unità` indica la giacenza disponibile. Un ordine può contenere più articoli, ciascuno con la sua quantità, tramite `DettagliOrdini`.
 
-### Fornitore
+## Installazione
 
-| Campo | Descrizione |
-|---|---|
-| CodiceFiscale | Codice Fiscale o Partita IVA del fornitore |
-| RagioneSociale | Nome dell'azienda |
-| Indirizzo | Sede del fornitore |
-| Specializzazione | Categoria di ricambi forniti |
-| NumeroTelefono | Numero di telefono del fornitore |
-| Email | Email del rifornitore |
+1. Avviare un server locale con Apache, PHP e MySQL (per esempio XAMPP).
+2. Copiare il progetto nella cartella pubblica del server.
+3. Creare il database: `CREATE DATABASE MagRic;`
+4. Eseguire `sql/DDL.sql` e poi `sql/DML.sql` (vedere i limiti noti).
+5. Controllare utente e password in `include/common.php`.
+6. Aprire `admin/index.php` (gestione) oppure `php/index.php` (consultazione).
 
-### Cliente
-
-| Campo | Descrizione |
-|---|---|
-| Email | Email del cliente |
-| Nome  | Nome del cliente |
-| Cognome | Cognome del cliente |
-| NumeroTelefono | Numero di telefono del cliente |
-
-### Ordine
-
-| Campo | Descrizione |
-|---|---|
-| ID | Identificativo univoco dell'ordine |
-| DataOrdine | Data dell'ordine |
-| DataConsegna | Data della consegna |
-| Consegnato | Stato dell'ordine (Booleano) |
-| EmailCliente | Cliente che ha effettuato l'ordine |
-| IdArticolo | Identificativo dell'articolo ordinato |
-
-### DettagliOrdine
-
-| Campo | Descrizione |
-|---|---|
-| IdOrdine | Identificativo univoco dell'ordine |
-| IdArticolo | Identificativo univoco dell'articolo |
-| Quantità | Quantità di articoli nell'ordine |
+Bootstrap viene caricato da CDN, quindi per la grafica serve la connessione a Internet.
