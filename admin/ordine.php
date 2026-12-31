@@ -26,8 +26,16 @@
                         $sql = "DELETE FROM ordini WHERE id=?";
                         $stmt = $db->prepare($sql);
                         $stmt->bind_param("i", $idOrdine);
+                        $flag = $stmt->execute();
 
-                        if($stmt->execute())
+                        /*if($flag){
+                            $sql = "DELETE FROM dettagliordini WHERE IdOrdine=?";
+                            $stmt = $db->prepare($sql);
+                            $stmt->bind_param("i", $idOrdine);
+                            $flag = $stmt->execute();
+                        } */
+
+                        if($flag)
                             echo('<div class="alert alert-success text-center"><h3>Ordine cancellato</h3><h5>Verifica in Lista Ordini</h5></div>');
                         else
                             echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione ordine</h3></div>');

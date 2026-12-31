@@ -22,7 +22,7 @@ CREATE TABLE Articoli(
     Unita INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
     Fornitore VARCHAR(50) NOT NULL,
-    FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale)
+    FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale),
         ON DELETE CASCADE
 );
 
@@ -32,7 +32,7 @@ CREATE TABLE Ordini(
     DataConsegna TIMESTAMP NULL,
     Consegnato BOOLEAN NOT NULL DEFAULT FALSE,
     EmailCliente VARCHAR(40),
-    FOREIGN KEY (EmailCliente) REFERENCES Clienti(Email)
+    FOREIGN KEY (EmailCliente) REFERENCES Clienti(Email),
         ON DELETE CASCADE
 );
 
@@ -42,7 +42,7 @@ CREATE TABLE DettagliOrdini(
     Quantita INT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (IdOrdine, IdArticolo),
     FOREIGN KEY (IdOrdine) REFERENCES Ordini(ID),
-        ON DELETE CASCADE
-    FOREIGN KEY (IdArticolo) REFERENCES Articoli(ID)
+        ON DELETE CASCADE,
+    FOREIGN KEY (IdArticolo) REFERENCES Articoli(ID),
         ON DELETE CASCADE
 );
