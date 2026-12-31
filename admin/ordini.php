@@ -135,17 +135,19 @@
                         $dataConsegna = $_REQUEST['inputDataConsegna'];
                         $consegnato = $_REQUEST['inputConsegnato'];
                         $emailCliente = $_REQUEST['inputEmailCliente'];
+                        $quantita = $_REQUEST['inputQuantita'];
 
                         if($dataConsegna == "") $dataConsegna = null;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO ordini(DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?,?)";
+                        $sql = "INSERT INTO ordini(DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?)";
                         $stmt = $db->prepare($sql);
                         $stmt->bind_param("issis",$dataOrdine, $dataConsegna, $consegnato, $emailCliente);
                         $flag = $stmt->execute();
 
                         if($flag){
+                            $idOrdine = $db->insert_id;
                             $sql = "INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantita) VALUES(?,?,?)";
                             $stmt = $db->prepare($sql);
                             $stmt->bind_param("iiii",$idOrdine, $idArticolo, $quantita);

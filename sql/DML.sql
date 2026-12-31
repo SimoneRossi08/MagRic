@@ -23,7 +23,7 @@ VALUES('2026-12-01 09:30:00', '2026-12-04 14:00:00', true, 'mirko.alessandrini@g
       ('2026-12-04 18:20:00', '2026-12-08 12:15:00', true, 'paolo.bel088@email.com');
 
 INSERT INTO DettagliOrdini(IdOrdine, IdArticolo, Quantita)
-VALUES(9, 9, 2),
-      (10, 10, 1),
-      (11, 11, 3),
-      (12, 12, 1);
+VALUES(1, 1, 2),
+      (2, 2, 1),
+      (3, 3, 3),
+      (4, 4, 1);
