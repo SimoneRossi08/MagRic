@@ -132,12 +132,11 @@
                         $consegnato = $_REQUEST['inputConsegnato'];
                         $emailCliente = $_REQUEST['inputEmailCliente'];
 
-                        // se la data di consegna non è stata inserita, salvo NULL
                         if($dataConsegna == "") $dataConsegna = null;
 
                         $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
-                        $sql = "INSERT INTO ordini(IdArticolo, data_ordine, data_consegna, consegnato, email_cliente) VALUES(?,?,?,?,?)";
+                        $sql = "INSERT INTO ordini(IdArticolo, DataOrdine, DataConsegna, Consegnato, EmailCliente) VALUES(?,?,?,?,?)";
                         $stmt = $db->prepare($sql);
                         $stmt->bind_param("issis", $idArticolo, $dataOrdine, $dataConsegna, $consegnato, $emailCliente);
 

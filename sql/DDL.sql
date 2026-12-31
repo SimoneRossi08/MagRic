@@ -21,8 +21,9 @@ CREATE TABLE Articoli(
     Tipologia VARCHAR(50) NOT NULL,
     Unità INT NOT NULL,
     Reparto VARCHAR(50) NOT NULL,
-    Fornitore VARCHAR(50) UNIQUE NOT NULL,
+    Fornitore VARCHAR(50) NOT NULL,
     FOREIGN KEY (Fornitore) REFERENCES Fornitori(RagioneSociale)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE Ordini(
@@ -32,6 +33,7 @@ CREATE TABLE Ordini(
     Consegnato BOOLEAN NOT NULL DEFAULT FALSE,
     EmailCliente VARCHAR(40),
     FOREIGN KEY (EmailCliente) REFERENCES Clienti(Email)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE DettagliOrdini(
